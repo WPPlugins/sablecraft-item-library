@@ -1,0 +1,161 @@
+.itemlib-wrap h2 { margin-top: 1.5em; }
+
+/* Filter bar */
+.itemlib-filter-bar {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px;
+	margin: 12px 0;
+}
+.itemlib-filter-search {
+	width: 220px;
+	min-width: 140px;
+}
+.itemlib-filter-select {
+	max-width: 180px;
+}
+.itemlib-filter-perpage {
+	max-width: 110px;
+}
+
+/* Status badges */
+.itemlib-status {
+	display: inline-block;
+	padding: 2px 8px;
+	border-radius: 3px;
+	font-size: 12px;
+	font-weight: 600;
+	text-transform: uppercase;
+	letter-spacing: 0.03em;
+}
+.itemlib-status--new_request      { background: #e5f5fa; color: #0073aa; }
+.itemlib-status--shipped          { background: #fff8e5; color: #b45309; }
+.itemlib-status--with_user        { background: #edfaed; color: #2e7d32; }
+.itemlib-status--return_requested { background: #fff3cd; color: #856404; }
+.itemlib-status--awaiting_return  { background: #fde8d8; color: #9a3412; }
+.itemlib-status--returned         { background: #f3e8ff; color: #6d28d9; }
+.itemlib-status--completed        { background: #f0f0f0; color: #555;    }
+.itemlib-status--available        { background: #edfaed; color: #2e7d32; }
+
+/* Checkouts table */
+.itemlib-checkouts-table td { vertical-align: top; }
+.itemlib-checkouts-table textarea { min-height: 40px; }
+
+/* Mystery assign panel */
+.itemlib-assign-panel {
+	margin-top: 8px;
+	padding: 10px;
+	background: #f9f9f9;
+	border: 1px solid #ddd;
+	border-radius: 3px;
+}
+.itemlib-assign-panel ul { margin: 4px 0 8px 1em; list-style: disc; }
+.itemlib-assign-panel li { margin-bottom: 4px; }
+.itemlib-item-search { width: 100%; max-width: 280px; }
+.itemlib-search-results { margin: 4px 0 0 1em; list-style: disc; }
+
+/* Checkout notes preview */
+.itemlib-checkout-notes { color: #888; font-style: italic; }
+.itemlib-notes-edit { text-decoration: none; color: #2271b1; }
+.itemlib-notes-edit:hover { text-decoration: underline; }
+.itemlib-notes-add { color: #888; font-style: italic; }
+
+/* Admin notes modal */
+.itemlib-modal-overlay {
+	position: fixed;
+	inset: 0;
+	background: rgba(0,0,0,.6);
+	z-index: 100000;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+.itemlib-modal-box {
+	background: #fff;
+	border-radius: 4px;
+	padding: 24px;
+	width: 520px;
+	max-width: 95vw;
+	box-shadow: 0 8px 32px rgba(0,0,0,.25);
+}
+.itemlib-modal-box h2 { margin-top: 0; }
+.itemlib-modal-box textarea { margin: 8px 0 16px; resize: vertical; }
+.itemlib-modal-actions { display: flex; gap: 8px; }
+
+/* Plan settings table */
+.itemlib-plan-table input[type="number"] { text-align: center; }
+.itemlib-plan-table td { vertical-align: middle; }
+.itemlib-plan-table th:nth-child(4) { width: 200px; }
+.itemlib-plan-table select,
+.itemlib-plan-table input[type="text"] { max-width: 100%; }
+
+/* Responsive card layout for checkouts table.
+   #wpbody-content prefix gives ID-level specificity (0,1,x,y) which beats
+   WP admin's 782px overrides (.wp-list-table … = 0,0,4,2). */
+@media (max-width: 1199px) {
+	#wpbody-content table.itemlib-checkouts-table thead { display: none !important; }
+
+	#wpbody-content table.itemlib-checkouts-table,
+	#wpbody-content table.itemlib-checkouts-table tbody { display: block !important; }
+
+	#wpbody-content table.itemlib-checkouts-table tr {
+		display: block !important;
+		margin-bottom: 12px;
+		border: 1px solid #c3c4c7 !important;
+		border-radius: 3px;
+		background: #fff;
+		box-shadow: 0 1px 3px rgba(0,0,0,.07);
+	}
+
+	#wpbody-content table.itemlib-checkouts-table td {
+		display: grid !important;
+		/* minmax(0,1fr) prevents the content column overflowing on long strings */
+		grid-template-columns: 90px minmax(0, 1fr) !important;
+		gap: 8px !important;
+		align-items: start !important;
+		padding: 8px 12px !important;
+		border-bottom: 1px solid #f0f0f0 !important;
+		border-right: none !important;
+		width: auto !important;
+		overflow-wrap: break-word;
+		word-break: break-word;
+	}
+	#wpbody-content table.itemlib-checkouts-table td:last-child { border-bottom: none !important; }
+
+	/* WP admin ≤782px injects ::before { position:absolute; content:attr(data-colname) }
+	   at specificity 0,0,4,2 — our ID selector wins without needing !important on content,
+	   but position:static must be forced to keep the label as a grid item not a float. */
+	#wpbody-content table.itemlib-checkouts-table td::before {
+		content: attr(data-label);
+		position: static !important;
+		display: block;
+		left: auto !important;
+		width: auto !important;
+		overflow: visible !important;
+		font-weight: 600;
+		font-size: .8rem;
+		text-transform: uppercase;
+		letter-spacing: .04em;
+		color: #50575e;
+		padding-top: 2px;
+		white-space: nowrap;
+	}
+
+	/* Status update form — allow wrapping inside card */
+	#wpbody-content table.itemlib-checkouts-table form[method="post"] { white-space: normal !important; }
+}
+
+/* Help page */
+.itemlib-help { max-width: 960px; }
+.itemlib-help-intro { font-size: 14px; }
+.itemlib-help-toc { margin: 1em 0 1.5em; }
+.itemlib-help h2 { margin-top: 2em; padding-top: 1em; border-top: 1px solid #dcdcde; }
+.itemlib-help-steps li,
+.itemlib-help-list li { margin-bottom: .6em; line-height: 1.6; }
+.itemlib-help-list { list-style: disc; padding-left: 1.5em; }
+.itemlib-help-table { max-width: 960px; margin: 1em 0; }
+.itemlib-help-table td:first-child { white-space: nowrap; width: 1%; }
+.itemlib-help-faq details { background: #fff; border: 1px solid #dcdcde; border-radius: 4px; padding: 10px 14px; margin-bottom: 8px; }
+.itemlib-help-faq summary { cursor: pointer; font-weight: 600; }
+.itemlib-help-faq details p { margin: .75em 0 0; }
